@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Alumni Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/dashboard.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="dashboard.html">
+                <i class="fas fa-graduation-cap me-2"></i>
+                Alumni Portal
+            </a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="alumni.html">Alumni</a></li>
+                    <li class="nav-item dropdown" id="userMenu">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <span id="userName">User</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item active" href="profile.html">Profile</a></li>
+                            <li><a class="dropdown-item" href="admin.html" id="adminLink" style="display: none;">Admin</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn">Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-4">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3 mb-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <div class="profile-avatar mb-3">
+                            <div class="avatar-placeholder">
+                                <span id="avatarInitials">JD</span>
+                            </div>
+                        </div>
+                        <h5 id="profileName" class="fw-bold">John Doe</h5>
+                        <p id="profilePosition" class="text-muted mb-2">Software Engineer</p>
+                        <p id="profileCompany" class="text-muted small">Tech Company Inc.</p>
+                        <div class="mt-3">
+                            <small class="text-muted">
+                                <i class="fas fa-graduation-cap me-1"></i>
+                                Class of <span id="profileGraduationYear">2020</span>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="list-group mt-3">
+                    <a href="#profile-info" class="list-group-item list-group-item-action active" data-bs-toggle="list">
+                        <i class="fas fa-user me-2"></i>Profile Information
+                    </a>
+                    <a href="#change-password" class="list-group-item list-group-item-action" data-bs-toggle="list">
+                        <i class="fas fa-lock me-2"></i>Change Password
+                    </a>
+                    <a href="#my-registrations" class="list-group-item list-group-item-action" data-bs-toggle="list">
+                        <i class="fas fa-calendar-check me-2"></i>My Registrations
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-lg-9">
+                <div class="tab-content">
+                    <!-- Profile Information Tab -->
+                    <div class="tab-pane fade show active" id="profile-info">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Profile Information</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="profileForm">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">First Name</label>
+                                            <input type="text" class="form-control" name="first_name" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Last Name</label>
+                                            <input type="text" class="form-control" name="last_name" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Email Address</label>
+                                            <input type="email" class="form-control" id="profileEmail" disabled>
+                                            <small class="text-muted">Email cannot be changed</small>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Phone Number</label>
+                                            <input type="tel" class="form-control" name="phone">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Current Position</label>
+                                            <input type="text" class="form-control" name="current_position" placeholder="e.g., Software Engineer">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Company</label>
+                                            <input type="text" class="form-control" name="company" placeholder="e.g., Google Inc.">
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label">Bio</label>
+                                            <textarea class="form-control" name="bio" rows="4" placeholder="Tell us about yourself, your career journey, and interests..."></textarea>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label">Graduation Year</label>
+                                            <input type="number" class="form-control" id="profileGraduationYearInput" disabled>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label">School</label>
+                                            <input type="text" class="form-control" id="profileSchool" disabled>
+                                        </div>
+                                        <div class="col-12">
+                                            <button type="submit" class="btn btn-primary">Update Profile</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Change Password Tab -->
+                    <div class="tab-pane fade" id="change-password">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Change Password</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="passwordForm">
+                                    <div class="row g-3">
+                                        <div class="col-12">
+                                            <label class="form-label">Current Password</label>
+                                            <input type="password" class="form-control" name="current_password" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">New Password</label>
+                                            <input type="password" class="form-control" name="new_password" required minlength="6">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Confirm New Password</label>
+                                            <input type="password" class="form-control" name="confirm_password" required minlength="6">
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="form-text">
+                                                Password must be at least 6 characters long.
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <button type="submit" class="btn btn-primary">Change Password</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- My Registrations Tab -->
+                    <div class="tab-pane fade" id="my-registrations">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">My Event Registrations</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="registrationsList">
+                                    <div class="text-center py-4">
+                                        <div class="spinner"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+      <footer class="bg-dark text-white py-4" style="bottom: 0;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-graduation-cap me-2"></i>Alumni Portal</h5>
+                    <p class="mb-0">Sri Indu College of Engineering & Technology</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">&copy; 2025 Alumni Portal. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+   
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/utils.js"></script>         
+<script src="js/api.js"></script>          
+<script src="js/auth.js"></script>          
+<script src="js/dashboard.js"></script>      
+
+    <script src="js/profile.js"></script>
+</body>
+</html>

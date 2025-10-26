@@ -1,0 +1,440 @@
+/* Dashboard Specific Styles */
+.quick-action-card {
+    display: block;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    background: #f8f9fa;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    color: var(--dark-text);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    height: 100%;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.quick-action-card:hover {
+    background: white;
+    border-color: var(--secondary-color);
+    transform: translateY(-3px);
+    box-shadow: var(--box-shadow);
+    color: var(--dark-text);
+}
+
+.quick-action-card i {
+    color: var(--secondary-color);
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.quick-action-card .action-text {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Event items in dashboard */
+.event-item {
+    padding: 1rem;
+    border-left: 3px solid var(--secondary-color);
+    background: #f8f9fa;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    margin-bottom: 0.75rem;
+    transition: background-color 0.3s ease;
+}
+
+.event-item:hover {
+    background: #e9ecef;
+}
+
+.event-item:last-child {
+    margin-bottom: 0;
+}
+
+.event-title {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: var(--dark-text);
+    font-size: 0.95rem;
+    line-height: 1.3;
+}
+
+.event-date {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-bottom: 0.25rem;
+}
+
+.event-location {
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+/* News items in dashboard */
+.news-item {
+    padding: 1rem;
+    border-bottom: 1px solid #e9ecef;
+    transition: background-color 0.3s ease;
+}
+
+.news-item:hover {
+    background: #f8f9fa;
+}
+
+.news-item:last-child {
+    border-bottom: none;
+}
+
+.news-title {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: var(--dark-text);
+    font-size: 0.95rem;
+    line-height: 1.3;
+}
+
+.news-date {
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+.news-category-badge {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    background: var(--secondary-color);
+    color: white;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+}
+
+/* Empty states */
+.empty-state {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: #6c757d;
+}
+
+.empty-state i {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.empty-state p {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* Dashboard specific styles */
+.stats-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border: 1px solid #e9ecef;
+    height: 100%;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.stats-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+    line-height: 1;
+}
+
+.stats-label {
+    color: #6c757d;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+}
+
+.dashboard-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border: 1px solid #e9ecef;
+    height: 100%;
+}
+
+.dashboard-card .card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--dark-text);
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #f8f9fa;
+}
+
+.spinner {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #007bff;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .stats-number {
+        font-size: 1.75rem;
+    }
+    
+    .stats-card {
+        padding: 1.25rem;
+    }
+    
+    .quick-action-card {
+        padding: 1.25rem 0.75rem;
+        min-height: 110px;
+    }
+}
+
+@media (max-width: 992px) {
+    .dashboard-card {
+        margin-bottom: 1.5rem;
+    }
+    
+    .stats-card {
+        margin-bottom: 1.5rem;
+        min-height: 130px;
+    }
+    
+    .quick-action-card {
+        margin-bottom: 1rem;
+        min-height: 100px;
+    }
+    
+    .quick-action-card i {
+        font-size: 1.25rem;
+    }
+    
+    .quick-action-card .action-text {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-number {
+        font-size: 1.5rem;
+    }
+    
+    .stats-label {
+        font-size: 0.8rem;
+    }
+    
+    .stats-card {
+        padding: 1rem;
+        min-height: 120px;
+    }
+    
+    .dashboard-card {
+        padding: 1rem;
+    }
+    
+    .dashboard-card .card-title {
+        font-size: 1rem;
+        margin-bottom: 0.75rem;
+    }
+    
+    .event-item,
+    .news-item {
+        padding: 0.75rem;
+    }
+    
+    .event-title,
+    .news-title {
+        font-size: 0.9rem;
+    }
+    
+    .event-date,
+    .event-location,
+    .news-date {
+        font-size: 0.75rem;
+    }
+    
+    .quick-action-card {
+        padding: 1rem 0.5rem;
+        min-height: 90px;
+    }
+    
+    .quick-action-card i {
+        font-size: 1.1rem;
+        margin-bottom: 0.25rem;
+    }
+    
+    .quick-action-card .action-text {
+        font-size: 0.8rem;
+    }
+    
+    .empty-state {
+        padding: 1.5rem 1rem;
+    }
+    
+    .empty-state i {
+        font-size: 2rem;
+    }
+    
+    .empty-state p {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .stats-card {
+        min-height: 100px;
+        margin-bottom: 1rem;
+    }
+    
+    .stats-number {
+        font-size: 1.25rem;
+        margin-bottom: 0.25rem;
+    }
+    
+    .stats-label {
+        font-size: 0.75rem;
+        letter-spacing: 0;
+    }
+    
+    .quick-action-card {
+        min-height: 80px;
+        padding: 0.75rem 0.5rem;
+    }
+    
+    .quick-action-card i {
+        font-size: 1rem;
+    }
+    
+    .quick-action-card .action-text {
+        font-size: 0.75rem;
+    }
+    
+    .event-item {
+        padding: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .news-item {
+        padding: 0.5rem;
+    }
+    
+    .event-title,
+    .news-title {
+        font-size: 0.85rem;
+        margin-bottom: 0.2rem;
+    }
+    
+    .event-date,
+    .event-location,
+    .news-date {
+        font-size: 0.7rem;
+    }
+    
+    .news-category-badge {
+        font-size: 0.65rem;
+        padding: 0.15rem 0.4rem;
+    }
+    
+    .dashboard-card {
+        padding: 0.75rem;
+        margin-bottom: 1rem;
+    }
+    
+    .dashboard-card .card-title {
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .stats-card {
+        padding: 0.75rem;
+    }
+    
+    .stats-number {
+        font-size: 1.1rem;
+    }
+    
+    .stats-label {
+        font-size: 0.7rem;
+    }
+    
+    .quick-action-card {
+        min-height: 70px;
+        padding: 0.5rem;
+    }
+    
+    .quick-action-card i {
+        font-size: 0.9rem;
+        margin-bottom: 0.2rem;
+    }
+    
+    .quick-action-card .action-text {
+        font-size: 0.7rem;
+    }
+    
+    .event-item,
+    .news-item {
+        padding: 0.4rem;
+    }
+}
+
+/* Grid layout adjustments for mobile */
+.row.g-3 {
+    --bs-gutter-x: 1rem;
+    --bs-gutter-y: 1rem;
+}
+
+@media (max-width: 768px) {
+    .row.g-3 {
+        --bs-gutter-x: 0.75rem;
+        --bs-gutter-y: 0.75rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .row.g-3 {
+        --bs-gutter-x: 0.5rem;
+        --bs-gutter-y: 0.5rem;
+    }
+}
+
+/* Ensure proper spacing in card layouts */
+.dashboard-card .card-body {
+    padding: 0;
+}
+
+.dashboard-card .list-group {
+    border: none;
+}
+
+.dashboard-card .list-group-item {
+    border: none;
+    padding: 0;
+    margin-bottom: 0.5rem;
+}
+
+.dashboard-card .list-group-item:last-child {
+    margin-bottom: 0;
+}
